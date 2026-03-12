@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineBlaze – Book Your Experience</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e50914;--red-dark:#b0060f;--red-glow:rgba(229,9,20,0.3);--black:#0a0a0a;--dark:#111;--dark2:#1a1a1a;--dark3:#222;--white:#f5f5f5;--gray:#888;--lgray:#ccc;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--dark);}::-webkit-scrollbar-thumb{background:var(--red);}
+.page{display:none;min-height:100vh;animation:fadeIn .35s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:9999;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,10,.97);border-bottom:1px solid #1a1a1a;backdrop-filter:blur(12px);}
+.logo{font-family:'Bebas Neue',cursive;font-size:1.9rem;letter-spacing:3px;color:var(--white);cursor:pointer;}
+.logo span{color:var(--red);}
+.nav-links{display:flex;gap:24px;align-items:center;}
+.nav-links a{color:var(--lgray);text-decoration:none;font-size:.8rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:.2s;cursor:pointer;}
+.nav-links a:hover{color:var(--red);}
+.btn-nav{background:var(--red);color:#fff;border:none;padding:9px 22px;border-radius:2px;font-family:'Montserrat',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s;}
+.btn-nav:hover{background:var(--red-dark);}
+
+/* HERO */
+.hero{position:relative;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 40%,rgba(229,9,20,.2) 0%,transparent 65%),linear-gradient(135deg,#0a0a0a 0%,#1a0808 50%,#0a0a0a 100%);}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:820px;padding:0 24px;}
+.hero-tag{display:inline-block;border:1px solid var(--red);color:var(--red);font-size:.68rem;letter-spacing:4px;text-transform:uppercase;padding:6px 18px;margin-bottom:24px;}
+.hero-title{font-family:'Bebas Neue',cursive;font-size:clamp(3.5rem,9vw,7.5rem);line-height:.92;letter-spacing:4px;margin-bottom:22px;}
+.hero-title .red{color:var(--red);}
+.hero-sub{font-size:.95rem;color:var(--lgray);font-weight:300;letter-spacing:2px;margin-bottom:40px;line-height:1.8;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--red);color:#fff;border:none;padding:14px 36px;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:.2s;}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.3);padding:14px 36px;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.2s;}
+.btn-outline:hover{border-color:var(--red);color:var(--red);}
+
+/* MARQUEE */
+.marquee-section{padding:50px 0 20px;}
+.marquee-label{text-align:center;font-family:'Bebas Neue',cursive;font-size:1rem;letter-spacing:6px;color:var(--gray);margin-bottom:26px;}
+.marquee-wrap{overflow:hidden;position:relative;}
+.marquee-wrap::before,.marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;}
+.marquee-wrap::before{left:0;background:linear-gradient(to right,var(--black),transparent);}
+.marquee-wrap::after{right:0;background:linear-gradient(to left,var(--black),transparent);}
+.marquee-track{display:flex;gap:16px;width:max-content;animation:scrollLeft 35s linear infinite;}
+.marquee-track:hover{animation-play-state:paused;}
+@keyframes scrollLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mcard{width:140px;height:210px;flex-shrink:0;border-radius:4px;overflow:hidden;cursor:pointer;transition:.3s;border:2px solid transparent;position:relative;}
+.mcard:hover{transform:translateY(-8px) scale(1.04);border-color:var(--red);box-shadow:0 16px 32px rgba(229,9,20,.35);}
+.mcard img{width:100%;height:100%;object-fit:cover;display:block;}
+.mcard-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9),transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:10px;opacity:0;transition:.3s;}
+.mcard:hover .mcard-ov{opacity:1;}
+.mcard-title{font-size:.72rem;font-weight:700;}
+.mcard-genre{font-size:.62rem;color:var(--red);margin-top:2px;}
+
+/* SECTION */
+.section-heading{text-align:center;padding:55px 24px 36px;}
+.section-heading h2{font-family:'Bebas Neue',cursive;font-size:2.8rem;letter-spacing:5px;}
+.section-heading h2 span{color:var(--red);}
+.section-heading p{color:var(--gray);font-size:.85rem;letter-spacing:2px;margin-top:8px;}
+.divider{width:55px;height:3px;background:var(--red);margin:14px auto 0;}
+
+/* NOW SHOWING */
+.now-showing{padding:0 40px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px;max-width:1200px;margin:0 auto;}
+.ns-card{background:var(--dark2);border-radius:6px;overflow:hidden;cursor:pointer;transition:.3s;border:1px solid var(--dark3);}
+.ns-card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 12px 28px var(--red-glow);}
+.ns-card-img{height:260px;overflow:hidden;}
+.ns-card-img img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+.ns-card:hover .ns-card-img img{transform:scale(1.06);}
+.ns-info{padding:14px;}
+.ns-title{font-size:.88rem;font-weight:700;margin-bottom:8px;}
+.ns-meta{display:flex;gap:6px;flex-wrap:wrap;}
+.badge{font-size:.58rem;padding:3px 7px;background:var(--dark3);border-radius:2px;letter-spacing:1px;text-transform:uppercase;color:var(--gray);}
+.badge.red{background:rgba(229,9,20,.15);color:var(--red);border:1px solid rgba(229,9,20,.3);}
+.btn-book{width:100%;margin-top:12px;background:var(--red);color:#fff;border:none;padding:10px;font-family:'Montserrat',sans-serif;font-size:.73rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s;}
+.btn-book:hover{background:var(--red-dark);}
+
+/* AUTH */
+.auth-page{min-height:100vh;display:flex;align-items:stretch;}
+.auth-visual{flex:1;position:relative;overflow:hidden;display:none;}
+@media(min-width:768px){.auth-visual{display:block;}}
+.auth-visual-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a0000,#0a0a0a);}
+.auth-visual-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(229,9,20,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(229,9,20,.07) 1px,transparent 1px);background-size:38px 38px;}
+.auth-visual-text{position:absolute;bottom:55px;left:45px;right:45px;}
+.auth-visual-text h2{font-family:'Bebas Neue',cursive;font-size:3.2rem;line-height:1;letter-spacing:4px;margin-bottom:14px;}
+.auth-visual-text h2 span{color:var(--red);}
+.auth-visual-text p{color:var(--gray);font-size:.88rem;line-height:1.7;}
+.auth-form-wrap{width:100%;max-width:480px;display:flex;flex-direction:column;justify-content:center;padding:60px 48px;background:var(--dark);}
+.auth-logo-text{font-family:'Bebas Neue',cursive;font-size:1.7rem;letter-spacing:3px;margin-bottom:36px;}
+.auth-logo-text span{color:var(--red);}
+.auth-tabs{display:flex;margin-bottom:32px;border-bottom:2px solid var(--dark3);}
+.auth-tab{flex:1;padding:11px;text-align:center;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--gray);border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;}
+.auth-tab.active{color:var(--red);border-bottom-color:var(--red);}
+.auth-form-content{display:none;}
+.auth-form-content.active{display:block;animation:fadeIn .3s ease;}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:7px;}
+.form-input{width:100%;background:var(--dark2);border:1px solid var(--dark3);color:var(--white);padding:13px 15px;font-family:'Montserrat',sans-serif;font-size:.88rem;outline:none;border-radius:3px;transition:.2s;}
+.form-input:focus{border-color:var(--red);}
+.form-input::placeholder{color:#444;}
+.btn-auth{width:100%;background:var(--red);color:#fff;border:none;padding:14px;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.2s;border-radius:3px;margin-top:6px;}
+.btn-auth:hover{background:var(--red-dark);}
+.auth-divider{text-align:center;color:var(--gray);font-size:.72rem;margin:18px 0;position:relative;}
+.auth-divider::before,.auth-divider::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--dark3);}
+.auth-divider::before{left:0;}.auth-divider::after{right:0;}
+.social-btns{display:flex;gap:10px;}
+.btn-social{flex:1;padding:11px;background:var(--dark2);border:1px solid var(--dark3);color:var(--white);font-family:'Montserrat',sans-serif;font-size:.78rem;cursor:pointer;transition:.2s;border-radius:3px;}
+.btn-social:hover{border-color:var(--red);}
+
+/* FILTER */
+.filter-page{min-height:100vh;padding:110px 40px 70px;max-width:880px;margin:0 auto;}
+.filter-title{font-family:'Bebas Neue',cursive;font-size:2.8rem;letter-spacing:5px;margin-bottom:6px;}
+.filter-title span{color:var(--red);}
+.filter-sub{color:var(--gray);font-size:.85rem;letter-spacing:2px;margin-bottom:44px;}
+.filter-section{margin-bottom:40px;}
+.filter-section-title{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
+.chips{display:flex;flex-wrap:wrap;gap:9px;}
+.chip{padding:9px 18px;background:var(--dark2);border:1px solid var(--dark3);color:var(--lgray);font-family:'Montserrat',sans-serif;font-size:.78rem;letter-spacing:1px;cursor:pointer;border-radius:2px;transition:.2s;user-select:none;}
+.chip:hover{border-color:var(--red);color:var(--white);}
+.chip.selected{background:rgba(229,9,20,.14);border-color:var(--red);color:var(--red);}
+.btn-continue{background:var(--red);color:#fff;border:none;padding:14px 44px;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));margin-top:16px;}
+.btn-continue:hover{background:var(--red-dark);}
+.btn-continue:disabled{opacity:.38;cursor:not-allowed;}
+
+/* MOVIES */
+.movie-list-page{min-height:100vh;padding:100px 40px 70px;max-width:1200px;margin:0 auto;}
+.movies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px;}
+.ml-card{background:var(--dark2);border-radius:6px;overflow:hidden;cursor:pointer;transition:.3s;border:1px solid var(--dark3);}
+.ml-card:hover{transform:translateY(-7px);border-color:var(--red);box-shadow:0 14px 36px var(--red-glow);}
+.ml-card-img{height:290px;overflow:hidden;position:relative;}
+.ml-card-img img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+.ml-card:hover .ml-card-img img{transform:scale(1.07);}
+.rating-badge{position:absolute;top:9px;right:9px;background:var(--red);color:#fff;font-size:.68rem;font-weight:700;padding:4px 8px;border-radius:2px;}
+.ml-info{padding:15px;}
+.ml-title{font-size:.92rem;font-weight:700;margin-bottom:8px;}
+.ml-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.ml-price{font-family:'Bebas Neue',cursive;font-size:1.35rem;color:var(--red);letter-spacing:2px;}
+
+/* LOCATION */
+.location-page{min-height:100vh;padding:110px 40px 70px;max-width:880px;margin:0 auto;}
+.loc-search-wrap{position:relative;margin-bottom:30px;}
+.loc-search{width:100%;background:var(--dark2);border:1px solid var(--dark3);border-bottom:2px solid var(--red);color:var(--white);padding:14px 18px 14px 46px;font-family:'Montserrat',sans-serif;font-size:.95rem;outline:none;}
+.loc-search-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--red);}
+.city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:36px;}
+.city-card{background:var(--dark2);border:1px solid var(--dark3);padding:18px 12px;text-align:center;cursor:pointer;border-radius:4px;transition:.2s;}
+.city-card:hover,.city-card.selected{border-color:var(--red);background:rgba(229,9,20,.09);}
+.city-card.selected .city-name{color:var(--red);}
+.city-icon{font-size:1.7rem;margin-bottom:7px;}
+.city-name{font-size:.78rem;font-weight:600;letter-spacing:1px;}
+.theaters-list{display:flex;flex-direction:column;gap:12px;}
+.theater-item{background:var(--dark2);border:1px solid var(--dark3);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:.2s;border-radius:4px;}
+.theater-item:hover,.theater-item.selected{border-color:var(--red);background:rgba(229,9,20,.06);}
+.theater-name{font-weight:700;font-size:.92rem;margin-bottom:3px;}
+.theater-addr{color:var(--gray);font-size:.78rem;}
+.theater-dist{color:var(--red);font-size:.78rem;font-weight:600;}
+.showtime-section{padding:26px 0;}
+.showtime-title{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.date-row{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:4px;}
+.date-pill{flex-shrink:0;padding:9px 16px;background:var(--dark2);border:1px solid var(--dark3);border-radius:18px;cursor:pointer;text-align:center;transition:.2s;min-width:64px;}
+.date-pill:hover,.date-pill.selected{border-color:var(--red);background:rgba(229,9,20,.1);}
+.date-pill.selected .date-day{color:var(--red);}
+.date-day{font-size:.78rem;font-weight:700;}
+.date-label{font-size:.62rem;color:var(--gray);}
+.time-row{display:flex;gap:8px;flex-wrap:wrap;}
+.time-pill{padding:8px 16px;background:var(--dark2);border:1px solid var(--dark3);border-radius:3px;cursor:pointer;font-size:.78rem;font-weight:600;transition:.2s;}
+.time-pill:hover,.time-pill.selected{border-color:var(--red);color:var(--red);background:rgba(229,9,20,.1);}
+
+/* SEATS */
+.seat-page{min-height:100vh;padding:100px 40px 70px;max-width:860px;margin:0 auto;text-align:center;}
+.smb{display:flex;gap:18px;align-items:flex-start;background:var(--dark2);border:1px solid var(--dark3);border-left:3px solid var(--red);padding:15px;border-radius:4px;margin:20px 0 30px;text-align:left;}
+.smb img{width:65px;height:95px;object-fit:cover;border-radius:2px;flex-shrink:0;}
+.smb-title{font-size:1rem;font-weight:700;margin-bottom:5px;}
+.smb-meta{display:flex;gap:6px;flex-wrap:wrap;}
+.smb-show{font-size:.78rem;color:var(--gray);margin-top:7px;}
+.screen{width:75%;max-width:480px;margin:36px auto 6px;height:7px;background:linear-gradient(to bottom,var(--red),transparent);border-radius:4px 4px 0 0;box-shadow:0 -4px 28px rgba(229,9,20,.45);}
+.screen-lbl{color:var(--gray);font-size:.65rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:28px;}
+.seats-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;max-width:480px;margin:0 auto 26px;}
+.seat{aspect-ratio:1;background:var(--dark3);border-radius:4px 4px 0 0;cursor:pointer;transition:.15s;border:1px solid #2e2e2e;}
+.seat:hover{background:rgba(229,9,20,.5);}
+.seat.selected{background:var(--red);border-color:var(--red);}
+.seat.taken{background:#1e1e1e;cursor:not-allowed;border-color:#1a1a1a;}
+.seat-legend{display:flex;justify-content:center;gap:22px;margin-bottom:28px;}
+.legend-item{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--gray);}
+.legend-dot{width:13px;height:13px;border-radius:3px 3px 0 0;border:1px solid #444;}
+.legend-dot.avail{background:var(--dark3);}
+.legend-dot.sel{background:var(--red);border-color:var(--red);}
+.legend-dot.tak{background:#1e1e1e;}
+.seat-summary{background:var(--dark2);border:1px solid var(--dark3);border-top:2px solid var(--red);padding:22px;border-radius:4px;text-align:left;margin-bottom:22px;}
+.ss-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--dark3);font-size:.84rem;}
+.ss-row:last-child{border-bottom:none;font-weight:700;font-size:.98rem;}
+.ss-lbl{color:var(--gray);}
+.ss-val.red{color:var(--red);}
+.btn-full{width:100%;background:var(--red);color:#fff;border:none;padding:15px;font-family:'Montserrat',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:.2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));}
+.btn-full:hover{background:var(--red-dark);}
+.btn-full:disabled{opacity:.35;cursor:not-allowed;}
+
+/* PAYMENT */
+.payment-page{min-height:100vh;padding:110px 40px 70px;max-width:580px;margin:0 auto;}
+.pm-tabs{display:flex;margin-bottom:28px;border:1px solid var(--dark3);border-radius:4px;overflow:hidden;}
+.pm-tab{flex:1;padding:12px;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;background:var(--dark2);color:var(--gray);transition:.2s;}
+.pm-tab.active{background:var(--red);color:#fff;}
+.order-summary{background:var(--dark2);border:1px solid var(--dark3);border-radius:4px;padding:18px;margin-bottom:22px;}
+.order-title{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px;}
+.order-row{display:flex;justify-content:space-between;font-size:.83rem;padding:7px 0;border-bottom:1px solid var(--dark3);}
+.order-row:last-child{border-bottom:none;font-weight:700;color:var(--red);}
+.order-row span:first-child{color:var(--gray);}
+.card-visual{height:175px;border-radius:12px;background:linear-gradient(135deg,#1a0000,#3d0000,#1a0000);border:1px solid rgba(229,9,20,.4);padding:26px;margin-bottom:26px;position:relative;overflow:hidden;}
+.card-visual::before{content:'';position:absolute;top:-28px;right:-28px;width:140px;height:140px;border-radius:50%;background:rgba(229,9,20,.12);}
+.card-chip{width:34px;height:26px;background:linear-gradient(135deg,#c8a84b,#f0d060,#c8a84b);border-radius:4px;margin-bottom:18px;}
+.card-num-disp{font-family:'Bebas Neue',cursive;font-size:1.4rem;letter-spacing:6px;color:rgba(255,255,255,.8);margin-bottom:14px;}
+.card-meta-disp{display:flex;justify-content:space-between;}
+.card-meta-lbl{font-size:.52rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray);}
+.card-meta-val{font-size:.82rem;font-weight:600;}
+
+/* CONFIRM */
+.confirm-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px;text-align:center;}
+.confirm-icon{width:88px;height:88px;border-radius:50%;background:rgba(229,9,20,.15);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin-bottom:26px;animation:pop .4s cubic-bezier(.36,.07,.19,.97) both;}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+.confirm-title{font-family:'Bebas Neue',cursive;font-size:3.2rem;letter-spacing:5px;margin-bottom:10px;}
+.confirm-title span{color:var(--red);}
+.confirm-sub{color:var(--gray);font-size:.88rem;letter-spacing:2px;margin-bottom:36px;}
+.ticket{background:var(--dark2);border:1px solid var(--dark3);border-radius:8px;max-width:370px;width:100%;overflow:hidden;margin-bottom:32px;box-shadow:0 18px 55px rgba(0,0,0,.6);}
+.ticket-header{background:var(--red);padding:18px 22px;display:flex;align-items:center;gap:12px;}
+.ticket-header-logo{font-family:'Bebas Neue',cursive;font-size:1.3rem;letter-spacing:3px;}
+.ticket-body{padding:22px;}
+.ticket-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--dark3);font-size:.83rem;}
+.ticket-row:last-child{border-bottom:none;}
+.tk-lbl{color:var(--gray);}
+.tk-val{font-weight:600;}
+.ticket-perf{display:flex;align-items:center;margin:0 -1px;}
+.ticket-perf::before,.ticket-perf::after{content:'';width:18px;height:18px;border-radius:50%;background:var(--black);border:1px solid var(--dark3);flex-shrink:0;}
+.perf-line{flex:1;border-top:2px dashed var(--dark3);margin:0 7px;}
+.ticket-bc{padding:14px 22px;text-align:center;}
+.bc-lines{display:flex;gap:2px;justify-content:center;height:46px;margin-bottom:7px;}
+.bc-line{background:var(--white);border-radius:1px;}
+.bc-text{font-family:'Bebas Neue',cursive;letter-spacing:4px;color:var(--gray);font-size:.78rem;}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid var(--dark3);padding:55px 40px 28px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;max-width:1200px;margin:0 auto 36px;}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr;}}
+.footer-brand-logo{font-family:'Bebas Neue',cursive;font-size:1.5rem;letter-spacing:3px;margin-bottom:12px;}
+.footer-brand-logo span{color:var(--red);}
+.footer-desc{color:var(--gray);font-size:.82rem;line-height:1.8;}
+.footer-col-title{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-col ul li a{color:var(--gray);text-decoration:none;font-size:.82rem;transition:.2s;}
+.footer-col ul li a:hover{color:var(--white);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:22px;border-top:1px solid var(--dark3);max-width:1200px;margin:0 auto;font-size:.72rem;color:var(--gray);}
+
+/* BACK BTN */
+.back-btn{background:none;border:1px solid var(--dark3);color:var(--gray);padding:9px 18px;font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.2s;margin-bottom:28px;}
+.back-btn:hover{border-color:var(--red);color:var(--red);}
+.mt20{margin-top:20px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--red);color:#fff;padding:13px 22px;border-radius:4px;z-index:99999;font-size:.82rem;font-weight:600;letter-spacing:1px;transform:translateY(100px);opacity:0;transition:.3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* IMAGE PLACEHOLDER */
+.img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#1a0a0a,#2a1010);}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="go('home')">Cine<span>Blaze</span></div>
+  <div class="nav-links">
+    <a onclick="go('home')">Home</a>
+    <a onclick="go('filter')">Movies</a>
+    <a onclick="go('home')">Offers</a>
+    <a onclick="go('home')">About</a>
+    <button class="btn-nav" onclick="go('auth')">Sign In</button>
+  </div>
+</nav>
+
+<!-- ══ PAGE: HOME ══ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-tag">⚡ Now Showing — 2025</div>
+      <h1 class="hero-title">YOUR NEXT<br><span class="red">OBSESSION</span><br>AWAITS</h1>
+      <p class="hero-sub">Premium cinema. Unforgettable stories.<br>Book your seat in seconds.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="go('auth')">Book Tickets Now</button>
+        <button class="btn-outline" onclick="document.getElementById('exploreSection').scrollIntoView({behavior:'smooth'})">Explore Movies ↓</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-section" id="exploreSection">
+    <p class="marquee-label">◆ Now in Theatres ◆</p>
+    <div class="marquee-wrap">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2>NOW <span>SHOWING</span></h2>
+    <p>Select a movie and begin your cinematic journey</p>
+    <div class="divider"></div>
+  </div>
+  <div class="now-showing" id="nowShowingGrid"></div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-logo">Cine<span>Blaze</span></div>
+        <p class="footer-desc">Your ultimate destination for booking premium cinema experiences. Enjoy the magic of movies like never before.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Quick Links</div>
+        <ul><li><a href="#">Now Showing</a></li><li><a href="#">Upcoming</a></li><li><a href="#">Offers</a></li><li><a href="#">Gift Cards</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Support</div>
+        <ul><li><a href="#">Help Center</a></li><li><a href="#">Refund Policy</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Terms</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Follow Us</div>
+        <ul><li><a href="#">Instagram</a></li><li><a href="#">Twitter/X</a></li><li><a href="#">YouTube</a></li><li><a href="#">Facebook</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 CineBlaze. All rights reserved.</span><span>Made with ❤️ for cinema lovers</span></div>
+  </footer>
+</div>
+
+<!-- ══ PAGE: AUTH ══ -->
+<div class="page" id="page-auth">
+  <div class="auth-page">
+    <div class="auth-visual">
+      <div class="auth-visual-bg"></div>
+      <div class="auth-visual-grid"></div>
+      <div class="auth-visual-text">
+        <h2>LIGHTS.<br>CAMERA.<br><span>ACTION.</span></h2>
+        <p>Join millions of movie lovers who book their cinematic experience through CineBlaze every day.</p>
+      </div>
+    </div>
+    <div class="auth-form-wrap">
+      <div class="auth-logo-text">Cine<span>Blaze</span></div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- SIGN IN -->
+      <div class="auth-form-content active" id="form-signin">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="••••••••">
+        </div>
+        <button class="btn-auth" onclick="go('filter')">Sign In →</button>
+        <div class="auth-divider">or continue with</div>
+        <div class="social-btns">
+          <button class="btn-social" onclick="go('filter')">🔵 Google</button>
+          <button class="btn-social" onclick="go('filter')">⚫ Apple</button>
+        </div>
+      </div>
+
+      <!-- SIGN UP -->
+      <div class="auth-form-content" id="form-signup">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" class="form-input" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="Create a strong password">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" class="form-input" placeholder="••••••••">
+        </div>
+        <button class="btn-auth" onclick="go('filter')">Create Account →</button>
+        <div class="auth-divider">or sign up with</div>
+        <div class="social-btns">
+          <button class="btn-social" onclick="go('filter')">🔵 Google</button>
+          <button class="btn-social" onclick="go('filter')">⚫ Apple</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: FILTER ══ -->
+<div class="page" id="page-filter">
+  <div class="filter-page">
+    <button class="back-btn" onclick="go('auth')">← Back</button>
+    <h1 class="filter-title">YOUR <span>PREFERENCES</span></h1>
+    <p class="filter-sub">Tell us what you love — we'll find the perfect movie</p>
+    <div class="filter-section">
+      <div class="filter-section-title">◆ Select Genre(s)</div>
+      <div class="chips" id="genreChips"></div>
+    </div>
+    <div class="filter-section">
+      <div class="filter-section-title">◆ Preferred Language(s)</div>
+      <div class="chips" id="langChips"></div>
+    </div>
+    <button class="btn-continue" id="filterBtn" onclick="go('movies')" disabled>Show Movies →</button>
+  </div>
+</div>
+
+<!-- ══ PAGE: MOVIES ══ -->
+<div class="page" id="page-movies">
+  <div class="movie-list-page">
+    <button class="back-btn" onclick="go('filter')">← Back</button>
+    <div class="section-heading" style="padding:0 0 36px">
+      <h2>PICK YOUR <span>MOVIE</span></h2>
+      <p>Click on a movie to continue booking</p>
+      <div class="divider"></div>
+    </div>
+    <div class="movies-grid" id="moviesGrid"></div>
+  </div>
+</div>
+
+<!-- ══ PAGE: LOCATION ══ -->
+<div class="page" id="page-location">
+  <div class="location-page">
+    <button class="back-btn" onclick="go('movies')">← Back</button>
+    <h1 class="filter-title">SELECT <span>LOCATION</span></h1>
+    <p class="filter-sub">Find the nearest theatre to you</p>
+    <div class="loc-search-wrap">
+      <span class="loc-search-ico">📍</span>
+      <input class="loc-search" type="text" placeholder="Search your city..." oninput="filterCities(this.value)">
+    </div>
+    <div class="city-grid" id="cityGrid"></div>
+    <div id="theaterSection" style="display:none">
+      <div class="filter-section-title" style="margin-bottom:14px">◆ Available Theatres</div>
+      <div class="theaters-list" id="theatersList"></div>
+      <div class="showtime-section" id="showtimeSection" style="display:none">
+        <div class="showtime-title">◆ Select Date & Time</div>
+        <div class="date-row" id="dateRow"></div>
+        <div class="time-row" id="timeRow"></div>
+        <button class="btn-continue mt20" id="locBtn" onclick="go('seats')" disabled>Select Seats →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE: SEATS ══ -->
+<div class="page" id="page-seats">
+  <div class="seat-page">
+    <button class="back-btn" onclick="go('location')">← Back</button>
+    <h1 class="filter-title" style="text-align:center">CHOOSE YOUR <span>SEATS</span></h1>
+    <div class="smb">
+      <img id="smbImg" src="" alt="" onerror="this.style.display='none'">
+      <div>
+        <div class="smb-title" id="smbTitle">—</div>
+        <div class="smb-meta" id="smbMeta"></div>
+        <div class="smb-show" id="smbShow">—</div>
+      </div>
+    </div>
+    <div class="screen"></div>
+    <p class="screen-lbl">— SCREEN —</p>
+    <div class="seats-grid" id="seatsGrid"></div>
+    <div class="seat-legend">
+      <div class="legend-item"><div class="legend-dot avail"></div>Available</div>
+      <div class="legend-item"><div class="legend-dot sel"></div>Selected</div>
+      <div class="legend-item"><div class="legend-dot tak"></div>Taken</div>
+    </div>
+    <div class="seat-summary">
+      <div class="ss-row"><span class="ss-lbl">Movie</span><span class="ss-val" id="ss-movie">—</span></div>
+      <div class="ss-row"><span class="ss-lbl">Seats</span><span class="ss-val" id="ss-seats">None selected</span></div>
+      <div class="ss-row"><span class="ss-lbl">Ticket Price</span><span class="ss-val" id="ss-price">—</span></div>
+      <div class="ss-row"><span class="ss-lbl">Convenience Fee</span><span class="ss-val">₹30</span></div>
+      <div class="ss-row"><span class="ss-lbl">Total</span><span class="ss-val red" id="ss-total">₹0</span></div>
+    </div>
+    <button class="btn-full" id="seatBtn" onclick="go('payment')" disabled>Proceed to Payment →</button>
+  </div>
+</div>
+
+<!-- ══ PAGE: PAYMENT ══ -->
+<div class="page" id="page-payment">
+  <div class="payment-page">
+    <button class="back-btn" onclick="go('seats')">← Back</button>
+    <h1 class="filter-title">SECURE <span>PAYMENT</span></h1>
+    <p class="filter-sub" style="margin-bottom:24px">Your transaction is 256-bit encrypted 🔒</p>
+    <div class="order-summary">
+      <div class="order-title">Order Summary</div>
+      <div class="order-row"><span>Movie</span><span id="pay-movie">—</span></div>
+      <div class="order-row"><span>Seats</span><span id="pay-seats">—</span></div>
+      <div class="order-row"><span>Showtime</span><span id="pay-show">—</span></div>
+      <div class="order-row"><span>Subtotal</span><span id="pay-sub">—</span></div>
+      <div class="order-row"><span>Convenience Fee</span><span>₹30</span></div>
+      <div class="order-row"><span>Total</span><span id="pay-total">—</span></div>
+    </div>
+    <div class="pm-tabs">
+      <button class="pm-tab active" id="pm-card" onclick="switchPayTab('card')">💳 Card</button>
+      <button class="pm-tab" id="pm-upi" onclick="switchPayTab('upi')">📱 UPI</button>
+      <button class="pm-tab" id="pm-wallet" onclick="switchPayTab('wallet')">👜 Wallet</button>
+    </div>
+
+    <!-- CARD -->
+    <div id="pay-card-form">
+      <div class="card-visual">
+        <div class="card-chip"></div>
+        <div class="card-num-disp" id="cvDisp">•••• •••• •••• ••••</div>
+        <div class="card-meta-disp">
+          <div><div class="card-meta-lbl">Card Holder</div><div class="card-meta-val" id="cnDisp">FULL NAME</div></div>
+          <div><div class="card-meta-lbl">Expires</div><div class="card-meta-val" id="ceDisp">MM/YY</div></div>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Card Number</label>
+        <input type="text" class="form-input" id="cardNum" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group"><label class="form-label">Expiry</label>
+          <input type="text" class="form-input" id="cardExp" placeholder="MM/YY" maxlength="5" oninput="fmtExp(this)"></div>
+        <div class="form-group"><label class="form-label">CVV</label>
+          <input type="password" class="form-input" id="cardCvv" placeholder="•••" maxlength="3"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Name on Card</label>
+        <input type="text" class="form-input" id="cardName" placeholder="John Doe" oninput="document.getElementById('cnDisp').textContent=this.value||'FULL NAME'"></div>
+    </div>
+
+    <!-- UPI -->
+    <div id="pay-upi-form" style="display:none">
+      <div class="form-group"><label class="form-label">UPI ID</label>
+        <input type="text" class="form-input" id="upiId" placeholder="yourname@upi"></div>
+      <p style="color:var(--gray);font-size:.8rem;line-height:1.7">Enter your UPI ID and click Pay. You'll receive a payment request on your UPI app.</p>
+    </div>
+
+    <!-- WALLET -->
+    <div id="pay-wallet-form" style="display:none">
+      <div class="chips" style="margin-bottom:18px" id="walletChips">
+        <div class="chip" onclick="selWallet(this)">Paytm</div>
+        <div class="chip" onclick="selWallet(this)">PhonePe</div>
+        <div class="chip" onclick="selWallet(this)">Amazon Pay</div>
+        <div class="chip" onclick="selWallet(this)">Google Pay</div>
+        <div class="chip" onclick="selWallet(this)">Mobikwik</div>
+      </div>
+      <p style="color:var(--gray);font-size:.8rem;line-height:1.7">Select your preferred wallet and proceed.</p>
+    </div>
+
+    <button class="btn-full mt20" id="payBtn" onclick="doPayment()">💳 Pay Now →</button>
+  </div>
+</div>
+
+<!-- ══ PAGE: CONFIRM ══ -->
+<div class="page" id="page-confirm">
+  <div class="confirm-page">
+    <div class="confirm-icon">🎬</div>
+    <h1 class="confirm-title">BOOKING <span>CONFIRMED!</span></h1>
+    <p class="confirm-sub">Get ready for an incredible experience</p>
+    <div class="ticket">
+      <div class="ticket-header"><div><div class="ticket-header-logo">CineBlaze</div><div style="font-size:.65rem;opacity:.8;letter-spacing:2px">OFFICIAL TICKET</div></div></div>
+      <div class="ticket-body">
+        <div class="ticket-row"><span class="tk-lbl">Movie</span><span class="tk-val" id="tk-movie">—</span></div>
+        <div class="ticket-row"><span class="tk-lbl">Theatre</span><span class="tk-val" id="tk-theater">—</span></div>
+        <div class="ticket-row"><span class="tk-lbl">Date & Time</span><span class="tk-val" id="tk-show">—</span></div>
+        <div class="ticket-row"><span class="tk-lbl">Seats</span><span class="tk-val" id="tk-seats">—</span></div>
+        <div class="ticket-row"><span class="tk-lbl">Total Paid</span><span class="tk-val" style="color:var(--red)" id="tk-total">—</span></div>
+        <div class="ticket-row"><span class="tk-lbl">Booking ID</span><span class="tk-val" id="tk-id">—</span></div>
+      </div>
+      <div class="ticket-perf"><div class="perf-line"></div></div>
+      <div class="ticket-bc">
+        <div class="bc-lines" id="bcLines"></div>
+        <div class="bc-text" id="bcText">CB-000000</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <button class="btn-primary" onclick="go('home')">⬅ Back to Home</button>
+      <button class="btn-outline" onclick="toast('Ticket sent to your email! 📧')">📧 Email Ticket</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════ DATA ════
+const MOVIES = [
+  {id:1,title:"Crimson Horizon",genre:["Action","Sci-Fi"],lang:["English","Hindi"],rating:"8.4",price:220,
+   poster:"https://picsum.photos/seed/cb01/400/600"},
+  {id:2,title:"Neon Shadows",genre:["Thriller","Drama"],lang:["English","Tamil"],rating:"7.9",price:200,
+   poster:"https://picsum.photos/seed/cb02/400/600"},
+  {id:3,title:"Eternal Storm",genre:["Action","Romance"],lang:["Hindi","Telugu"],rating:"8.1",price:180,
+   poster:"https://picsum.photos/seed/cb03/400/600"},
+  {id:4,title:"Dark Meridian",genre:["Horror","Thriller"],lang:["English"],rating:"7.6",price:190,
+   poster:"https://picsum.photos/seed/cb04/400/600"},
+  {id:5,title:"Solar Eclipse",genre:["Sci-Fi","Action"],lang:["English","Tamil"],rating:"8.7",price:250,
+   poster:"https://picsum.photos/seed/cb05/400/600"},
+  {id:6,title:"The Last Waltz",genre:["Drama","Romance"],lang:["Hindi","Kannada"],rating:"8.0",price:170,
+   poster:"https://picsum.photos/seed/cb06/400/600"},
+  {id:7,title:"Phantom City",genre:["Action","Horror"],lang:["English","Hindi"],rating:"7.5",price:210,
+   poster:"https://picsum.photos/seed/cb07/400/600"},
+  {id:8,title:"Blaze of Glory",genre:["Action","Drama"],lang:["Telugu","Tamil"],rating:"8.3",price:230,
+   poster:"https://picsum.photos/seed/cb08/400/600"},
+];
+const GENRES=["Action","Thriller","Drama","Horror","Sci-Fi","Romance","Comedy","Animation"];
+const LANGUAGES=["English","Hindi","Tamil","Telugu","Kannada","Malayalam","Bengali"];
+const CITIES=[{name:"Mumbai",icon:"🏙️"},{name:"Delhi",icon:"🕌"},{name:"Bangalore",icon:"🌿"},
+  {name:"Chennai",icon:"🌊"},{name:"Hyderabad",icon:"💎"},{name:"Kolkata",icon:"🎭"},
+  {name:"Pune",icon:"🌸"},{name:"Jaipur",icon:"🏰"},{name:"Ongole",icon:"🌴"}];
+const THEATERS=[
+  {name:"PVR Cinemas",addr:"Mall of Joy, Main St",dist:"1.2 km"},
+  {name:"INOX Megaplex",addr:"City Square, Ring Road",dist:"2.8 km"},
+  {name:"Cinepolis",addr:"Grand Plaza, Jubilee Hills",dist:"4.1 km"},
+  {name:"Carnival Cinemas",addr:"Star Town, MG Road",dist:"5.5 km"},
+];
+
+// ════ STATE ════
+const S={genres:[],langs:[],movie:null,city:null,theater:null,date:null,time:null,seats:[],payMethod:'card'};
+
+// ════ NAVIGATION — single function, no duplicates ════
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  window.scrollTo(0,0);
+  if(page==='home'){buildMarquee();buildNowShowing();}
+  if(page==='filter'){buildChips();}
+  if(page==='movies'){buildMoviesGrid();}
+  if(page==='location'){buildCities();}
+  if(page==='seats'){initSeats();}
+  if(page==='payment'){initPayment();}
+  if(page==='confirm'){initConfirm();}
+}
+
+// ════ AUTH TABS ════
+function switchAuthTab(tab){
+  ['signin','signup'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    document.getElementById('form-'+t).classList.toggle('active',t===tab);
+  });
+}
+
+// ════ MARQUEE ════
+function buildMarquee(){
+  const t=document.getElementById('marqueeTrack');
+  if(t.children.length>0) return;
+  const all=[...MOVIES,...MOVIES];
+  t.innerHTML=all.map(m=>`
+    <div class="mcard" onclick="go('auth')">
+      <img src="${m.poster}" alt="${m.title}" loading="lazy" onerror="this.parentElement.querySelector('.mcard-ov').style.opacity=1">
+      <div class="mcard-ov"><div class="mcard-title">${m.title}</div><div class="mcard-genre">${m.genre[0]}</div></div>
+    </div>`).join('');
+}
+
+// ════ NOW SHOWING ════
+function buildNowShowing(){
+  const g=document.getElementById('nowShowingGrid');
+  if(g.children.length>0) return;
+  g.innerHTML=MOVIES.map(m=>`
+    <div class="ns-card" onclick="bookFromHome(${m.id})">
+      <div class="ns-card-img"><img src="${m.poster}" alt="${m.title}" loading="lazy"></div>
+      <div class="ns-info">
+        <div class="ns-title">${m.title}</div>
+        <div class="ns-meta"><span class="badge red">⭐ ${m.rating}</span><span class="badge">${m.genre[0]}</span><span class="badge">${m.lang[0]}</span></div>
+        <button class="btn-book">Book Now</button>
+      </div>
+    </div>`).join('');
+}
+
+function bookFromHome(id){S.movie=MOVIES.find(m=>m.id===id);go('auth');}
+
+// ════ CHIPS ════
+function buildChips(){
+  document.getElementById('genreChips').innerHTML=GENRES.map(g=>
+    `<div class="chip${S.genres.includes(g)?' selected':''}" onclick="toggleChip(this,'genre','${g}')">${g}</div>`).join('');
+  document.getElementById('langChips').innerHTML=LANGUAGES.map(l=>
+    `<div class="chip${S.langs.includes(l)?' selected':''}" onclick="toggleChip(this,'lang','${l}')">${l}</div>`).join('');
+}
+function toggleChip(el,type,val){
+  el.classList.toggle('selected');
+  const arr=type==='genre'?S.genres:S.langs;
+  const i=arr.indexOf(val);
+  if(i>-1)arr.splice(i,1);else arr.push(val);
+  document.getElementById('filterBtn').disabled=!(S.genres.length&&S.langs.length);
+}
+
+// ════ MOVIES GRID ════
+function buildMoviesGrid(){
+  const g=document.getElementById('moviesGrid');
+  let list=MOVIES.filter(m=>m.genre.some(x=>S.genres.includes(x))||m.lang.some(x=>S.langs.includes(x)));
+  if(!list.length)list=MOVIES;
+  g.innerHTML=list.map(m=>`
+    <div class="ml-card" onclick="pickMovie(${m.id})">
+      <div class="ml-card-img">
+        <img src="${m.poster}" alt="${m.title}" loading="lazy">
+        <div class="rating-badge">⭐ ${m.rating}</div>
+      </div>
+      <div class="ml-info">
+        <div class="ml-title">${m.title}</div>
+        <div class="ml-meta">${m.genre.map(x=>`<span class="badge">${x}</span>`).join('')}${m.lang.map(x=>`<span class="badge red">${x}</span>`).join('')}</div>
+        <div class="ml-price">₹${m.price}</div>
+        <button class="btn-book" style="margin-top:10px">Select →</button>
+      </div>
+    </div>`).join('');
+}
+function pickMovie(id){S.movie=MOVIES.find(m=>m.id===id);go('location');}
+
+// ════ CITIES ════
+function buildCities(){
+  const g=document.getElementById('cityGrid');
+  g.innerHTML=CITIES.map(c=>`
+    <div class="city-card${S.city===c.name?' selected':''}" onclick="selectCity('${c.name}',this)">
+      <div class="city-icon">${c.icon}</div>
+      <div class="city-name">${c.name}</div>
+    </div>`).join('');
+  if(S.city){
+    document.getElementById('theaterSection').style.display='block';
+    buildTheaters();
+    if(S.theater){document.getElementById('showtimeSection').style.display='block';buildDates();}
+  }
+}
+function filterCities(v){
+  document.querySelectorAll('.city-card').forEach(c=>{
+    c.style.display=c.querySelector('.city-name').textContent.toLowerCase().includes(v.toLowerCase())?'':'none';
+  });
+}
+function selectCity(name,el){
+  S.city=name;S.theater=null;S.date=null;S.time=null;
+  document.querySelectorAll('.city-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('theaterSection').style.display='block';
+  document.getElementById('showtimeSection').style.display='none';
+  document.getElementById('locBtn').disabled=true;
+  buildTheaters();
+}
+function buildTheaters(){
+  document.getElementById('theatersList').innerHTML=THEATERS.map((t,i)=>`
+    <div class="theater-item${S.theater&&S.theater.name===t.name?' selected':''}" onclick="selectTheater(${i},this)">
+      <div><div class="theater-name">${t.name}</div><div class="theater-addr">📍 ${t.addr}</div></div>
+      <div class="theater-dist">${t.dist}</div>
+    </div>`).join('');
+}
+function selectTheater(i,el){
+  S.theater=THEATERS[i];
+  document.querySelectorAll('.theater-item').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('showtimeSection').style.display='block';
+  S.date=null;S.time=null;
+  document.getElementById('locBtn').disabled=true;
+  buildDates();
+}
+function buildDates(){
+  const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],today=new Date();
+  document.getElementById('dateRow').innerHTML=Array.from({length:7},(_,i)=>{
+    const d=new Date(today);d.setDate(today.getDate()+i);
+    const lbl=`${d.getDate()} ${d.toLocaleString('default',{month:'short'})}`;
+    return `<div class="date-pill${S.date===lbl?' selected':''}" onclick="selectDate(this,'${lbl}')">
+      <div class="date-day">${d.getDate()}</div><div class="date-label">${days[d.getDay()]}</div></div>`;
+  }).join('');
+  document.getElementById('timeRow').innerHTML='';
+}
+function selectDate(el,lbl){
+  S.date=lbl;S.time=null;
+  document.querySelectorAll('.date-pill').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('locBtn').disabled=true;
+  const times=['10:00 AM','12:30 PM','03:00 PM','05:30 PM','08:00 PM','10:30 PM'];
+  document.getElementById('timeRow').innerHTML=times.map(t=>
+    `<div class="time-pill" onclick="selectTime(this,'${t}')">${t}</div>`).join('');
+}
+function selectTime(el,t){
+  S.time=t;
+  document.querySelectorAll('.time-pill').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('locBtn').disabled=false;
+}
+
+// ════ SEATS ════
+function initSeats(){
+  const m=S.movie;
+  if(!m)return;
+  document.getElementById('smbImg').src=m.poster;
+  document.getElementById('smbTitle').textContent=m.title;
+  document.getElementById('smbMeta').innerHTML=`<span class="badge red">⭐${m.rating}</span><span class="badge">${m.genre[0]}</span>`;
+  document.getElementById('smbShow').textContent=`${S.theater?.name||''} · ${S.date||''} · ${S.time||''}`;
+  document.getElementById('ss-movie').textContent=m.title;
+  document.getElementById('ss-price').textContent=`₹${m.price} × seat`;
+  S.seats=[];
+  buildSeatsGrid();
+  updateSeatSummary();
+}
+function buildSeatsGrid(){
+  const taken=new Set([3,7,12,15,22,28,35,40,41,50,55,62,70,77,82,88,93]);
+  document.getElementById('seatsGrid').innerHTML=Array.from({length:100},(_,i)=>{
+    const id=String.fromCharCode(65+Math.floor(i/10))+(i%10+1);
+    const t=taken.has(i);
+    return `<div class="seat${t?' taken':''}" data-id="${id}" ${t?'':'onclick="toggleSeat(this)"'} title="${id}"></div>`;
+  }).join('');
+}
+function toggleSeat(el){
+  const id=el.dataset.id;
+  const idx=S.seats.indexOf(id);
+  if(idx>-1){S.seats.splice(idx,1);el.classList.remove('selected');}
+  else if(S.seats.length>=8){toast('Max 8 seats per booking');return;}
+  else{S.seats.push(id);el.classList.add('selected');}
+  updateSeatSummary();
+}
+function updateSeatSummary(){
+  const m=S.movie,count=S.seats.length;
+  document.getElementById('ss-seats').textContent=count?S.seats.join(', '):'None selected';
+  document.getElementById('ss-total').textContent=`₹${(m?.price||0)*count+30}`;
+  document.getElementById('seatBtn').disabled=count===0;
+}
+
+// ════ PAYMENT ════
+function initPayment(){
+  const m=S.movie,sub=(m?.price||0)*S.seats.length;
+  document.getElementById('pay-movie').textContent=m?.title||'—';
+  document.getElementById('pay-seats').textContent=S.seats.join(', ')||'—';
+  document.getElementById('pay-show').textContent=`${S.date||'—'} · ${S.time||'—'}`;
+  document.getElementById('pay-sub').textContent=`₹${sub}`;
+  document.getElementById('pay-total').textContent=`₹${sub+30}`;
+}
+function switchPayTab(tab){
+  S.payMethod=tab;
+  ['card','upi','wallet'].forEach(t=>{
+    document.getElementById('pm-'+t).classList.toggle('active',t===tab);
+    document.getElementById('pay-'+t+'-form').style.display=t===tab?'block':'none';
+  });
+}
+function selWallet(el){document.querySelectorAll('#walletChips .chip').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+function fmtCard(el){
+  let v=el.value.replace(/\D/g,'').slice(0,16);
+  el.value=v.replace(/(.{4})/g,'$1 ').trim();
+  document.getElementById('cvDisp').textContent=el.value||'•••• •••• •••• ••••';
+}
+function fmtExp(el){
+  let v=el.value.replace(/\D/g,'');
+  if(v.length>=3)v=v.slice(0,2)+'/'+v.slice(2,4);
+  el.value=v;
+  document.getElementById('ceDisp').textContent=el.value||'MM/YY';
+}
+function doPayment(){
+  const btn=document.getElementById('payBtn');
+  // Validate
+  if(S.payMethod==='card'){
+    const num=document.getElementById('cardNum').value.replace(/\s/g,'');
+    const exp=document.getElementById('cardExp').value;
+    const cvv=document.getElementById('cardCvv').value;
+    const name=document.getElementById('cardName').value;
+    if(num.length<16){toast('Enter a valid 16-digit card number');return;}
+    if(exp.length<5){toast('Enter a valid expiry date');return;}
+    if(cvv.length<3){toast('Enter a valid CVV');return;}
+    if(!name.trim()){toast('Enter name on card');return;}
+  }
+  if(S.payMethod==='upi'){
+    const uid=document.getElementById('upiId').value;
+    if(!uid.includes('@')){toast('Enter a valid UPI ID (eg: name@upi)');return;}
+  }
+  if(S.payMethod==='wallet'){
+    const sel=document.querySelector('#walletChips .chip.selected');
+    if(!sel){toast('Please select a wallet');return;}
+  }
+  btn.disabled=true;
+  btn.textContent='⏳ Processing Payment...';
+  btn.style.background='#555';
+  btn.style.clipPath='none';
+  setTimeout(()=>{
+    btn.textContent='✅ Payment Successful!';
+    btn.style.background='#27ae60';
+    setTimeout(()=>{
+      go('confirm');
+      btn.disabled=false;
+      btn.textContent='💳 Pay Now →';
+      btn.style.background='';
+      btn.style.clipPath='';
+    },900);
+  },2000);
+}
+
+// ════ CONFIRM ════
+function initConfirm(){
+  const m=S.movie,sub=(m?.price||0)*S.seats.length;
+  const bookId='CB-'+Math.random().toString(36).substr(2,8).toUpperCase();
+  document.getElementById('tk-movie').textContent=m?.title||'—';
+  document.getElementById('tk-theater').textContent=S.theater?.name||'—';
+  document.getElementById('tk-show').textContent=`${S.date||'—'} · ${S.time||'—'}`;
+  document.getElementById('tk-seats').textContent=S.seats.join(', ')||'—';
+  document.getElementById('tk-total').textContent=`₹${sub+30}`;
+  document.getElementById('tk-id').textContent=bookId;
+  document.getElementById('bcText').textContent=bookId;
+  // Barcode
+  const widths=[3,1,2,1,3,2,1,1,2,3,1,2,2,1,3,1,1,2,3,1,2,1,1,3,2,1,3,1,2,1];
+  document.getElementById('bcLines').innerHTML=widths.map(w=>
+    `<div class="bc-line" style="width:${w}px;opacity:${0.5+Math.random()*.5}"></div>`).join('');
+}
+
+// ════ TOAST ════
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ════ INIT ════
+go('home');
+</script>
+</body>
+</html>
